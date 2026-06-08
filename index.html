@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Bestie Day! 👁️👄👁️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        /* Floating background meme emojis */
+        .floating-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-emojis li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            font-size: 1.8rem;
+            animation: animate 20s linear infinite;
+            bottom: -150px;
+        }
+
+        /* Mobile-First Glassmorphism Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 25px 20px;
+            color: white;
+            text-align: center;
+            min-height: 520px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #ff758c;
+            transform: scale(1.3);
+        }
+
+        /* Pages System */
+        .page {
+            display: none;
+            animation: slideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            flex-grow: 1;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+            color: #fff;
+            text-shadow: 2px 3px rgba(0,0,0,0.15);
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-weight: 300;
+            padding: 0 5px;
+        }
+
+        /* Mobile-Optimized Meme Box */
+        .meme-box {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            border: 3px solid white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .meme-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Touch-friendly list for Page 2 */
+        .stat-list {
+            text-align: left;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #ff758c;
+            line-height: 1.4;
+        }
+
+        /* Big Mobile Buttons */
+        .btn-container {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            width: 100%;
+            max-width: 280px;
+            padding: 14px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+            display: inline-block;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Smooth Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Emoji layout timing */
+        .floating-emojis li:nth-child(1){ left: 8%; animation-delay: 0s; animation-duration: 14s; }
+        .floating-emojis li:nth-child(2){ left: 28%; animation-delay: 3s; animation-duration: 16s; }
+        .floating-emojis li:nth-child(3){ left: 50%; animation-delay: 1s; animation-duration: 11s; }
+        .floating-emojis li:nth-child(4){ left: 72%; animation-delay: 4s; animation-duration: 18s; }
+        .floating-emojis li:nth-child(5){ left: 88%; animation-delay: 2s; animation-duration: 13s; }
+    </style>
+</head>
+<body>
+
+    <ul class="floating-emojis">
+        <li>💀</li><li>🤡</li><li>💅</li><li>👁️</li><li>✨</li>
+    </ul>
+
+    <!-- Hidden audio element -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="YOUR_SONG.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <div class="nav-dots">
+            <div class="dot active" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
+        </div>
+
+        <!-- ================= PAGE 1 ================= -->
+        <div class="page active" id="page1">
+            <h1>ALERT! 🚨</h1>
+            
+            <p> According to Section 4, Article 2 of the Internet Bylaws, today is officially <strong>Bestie Day</strong>. You are legally required to accept this appreciation.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(2)">Continue to Danger Zone →</button>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2 ================= -->
+        <div class="page" id="page2">
+            <h1>Receipts. 🧾</h1>
+            <p>A breakdown of why you haven't been unfriended yet:</p>
+            
+            <div class="stat-list">
+                <div class="stat-item">🔊 Listening to my worst lame jokes 🥀.</div>
+                <div class="stat-item">🧠 Sharing the exact same single brain cell.</div>
+                <div class="stat-item">💬 Responding instantly or exactly 3 business days later.</div>
+                <div class="stat-item">😭 Supporting my highly questionable life choices.</div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(3)">See Final Verdict →</button>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3 ================= -->
+        <div class="page" id="page3">
+            <h1>Thank You! 🫶</h1>
+            <div class="meme-box">
+                <img src="https://api.memegen.link/images/doge/Much_Bestie/Such_Loyal/Very_Thanks/Wow.png" alt="Meme 3">
+            </div>
+            <p>Honestly though, thank you for being the absolute best. I'd be significantly more lost (and bored) without you. Happy Bestie Day! ✨</p>
+            <div class="btn-container">
+                <button class="btn" onclick="celebrate()">Click for Ultimate Magic 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        function nextPage(pageNum) {
+            // Smoothly handles background music when they start interacting
+            const music = document.getElementById('bg-music');
+            music.play().catch(() => {});
+
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
+
+            document.getElementById('page' + pageNum).classList.add('active');
+            document.getElementById('dot' + pageNum).classList.add('active');
+
+            if(pageNum === 2) {
+                confetti({ particleCount: 20, angle: 60, spread: 40, origin: { x: 0, y: 0.8 } });
+                confetti({ particleCount: 20, angle: 120, spread: 40, origin: { x: 1, y: 0.8 } });
+            }
+        }
+
+        function celebrate() {
+            let duration = 3 * 1000;
+            let end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 4, angle: 60, spread: 50, origin: { x: 0, y: 0.7 } });
+                confetti({ particleCount: 4, angle: 120, spread: 50, origin: { x: 1, y: 0.7 } });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
